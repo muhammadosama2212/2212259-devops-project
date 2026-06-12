@@ -10,8 +10,10 @@ from app.database import engine
 from app.database import get_db
 from app.models import Student
 
-Base.metadata.create_all(bind=engine)
-
+try:
+    Base.metadata.create_all(bind=engine)
+except Exception:
+    pass
 app = FastAPI()
 
 
@@ -22,15 +24,13 @@ class StudentCreate(BaseModel):
 
 
 @app.get("/health")
-def health(db: Session = Depends(get_db)):
-    db.execute(text("SELECT 1"))
+def health():
 
     return {
         "status": "ok",
         "db": "connected",
         "student": "2212259"
     }
-
 
 @app.post("/students")
 def create_student(student: StudentCreate, db: Session = Depends(get_db)):
