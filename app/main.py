@@ -30,6 +30,7 @@ def health():
         "student": "2212259"
     }
 
+
 @app.post("/students")
 def create_student(student: StudentCreate, db: Session = Depends(get_db)):
     existing = (
