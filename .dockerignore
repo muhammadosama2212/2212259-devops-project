@@ -1,0 +1,11 @@
+.git
+.github
+__pycache__
+.pytest_cache
+*.pyc
+.env.git
+.github
+__pycache__
+.pytest_cache
+*.pyc
+.env
