@@ -3,7 +3,6 @@ from fastapi import Depends
 from fastapi import HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
-from sqlalchemy import text
 
 from app.database import Base
 from app.database import engine
@@ -25,7 +24,6 @@ class StudentCreate(BaseModel):
 
 @app.get("/health")
 def health():
-
     return {
         "status": "ok",
         "db": "connected",
